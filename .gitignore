@@ -1,0 +1,17 @@
+# Puzzle inputs and examples: AoC asks that these not be published
+# https://adventofcode.com/about
+days/**/*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
