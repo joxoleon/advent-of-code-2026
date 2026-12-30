@@ -20,7 +20,23 @@ def load_input() -> list[str]:
 
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
+    R, C = len(lines), len(lines[0])
+    m = lines # Matrix
+    
+    res = 0
+    for r in range(R):
+        for c in range(C):
+            if m[r][c] == "#":
+                # Check squares
+                max_inc = min(R - r, C - c) # this determines the max movement we do
+                for i in range(1, max_inc):
+                    if m[r][c + i] == "#" and m[r + i][c] == "#" and m[r + i][c + i] == "#":
+                        res += 1
+    
+    return res
+                        
+            
+    
 
 
 if __name__ == "__main__":

@@ -20,8 +20,30 @@ def load_input() -> list[str]:
 
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
+    R, C = len(lines), len(lines[0])
+    m = lines # Matrix
+    
+    res = 0
+    for r in range(R):
+        for c in range(C):
+            if m[r][c] == "#":
+                # Check squares
+                for nr in range(r, R):
+                    for nc in range(c + 1, C):
+                        if m[nr][nc] == "#":
+                            dr = nr - r
+                            dc = nc - c
+                            
+                            # Now just check the bottom two positions if they actually exist within the matrix
+                            tr, tc = nr + dc, nc - dr
+                            fr, fc = r + dc, c - dr
 
+                            if 0 <= tr < R and 0 <= tc < C and 0 <= fr < R and 0 <= fc < C:
+                                if m[tr][tc] == "#" and m[fr][fc] == "#":
+                                    res += 1
+
+    
+    return res
 
 if __name__ == "__main__":
     data = load_input()
