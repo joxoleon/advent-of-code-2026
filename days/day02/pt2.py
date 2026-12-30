@@ -4,6 +4,7 @@
 import sys
 import time
 from pathlib import Path
+from collections import defaultdict
 
 
 def load_input() -> list[str]:
@@ -20,7 +21,13 @@ def load_input() -> list[str]:
 
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
+    backwards = "rvbgyo"
+    instructions = "".join(lines)
+
+    penalty = max(backwards.index(c) for c in instructions)
+
+    return 6 * len(instructions) - penalty
+            
 
 
 if __name__ == "__main__":

@@ -20,7 +20,18 @@ def load_input() -> list[str]:
 
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
+    wp = "roygbv"
+    curr_index = 0
+    total = 0
+    
+    for line in lines:
+        for c in line:
+            next_index = wp.index(c)
+            total += (next_index - curr_index) % 6 or 6
+            curr_index = next_index
+        
+    return total
+        
 
 
 if __name__ == "__main__":
