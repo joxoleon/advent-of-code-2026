@@ -4,7 +4,8 @@
 import sys
 import time
 from pathlib import Path
-
+from collections import defaultdict
+import heapq
 
 def load_input() -> list[str]:
     """Return the lines of input.txt, or of example.txt when run with --example."""
@@ -20,7 +21,24 @@ def load_input() -> list[str]:
 
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
+    hm = defaultdict(int)
+    for line in lines:
+        hm[int(line)] += 1
+    
+    max_heap = []
+    
+    for k, v in hm.items():
+        max_heap.append((-v, k))
+    
+    heapq.heapify(max_heap)
+    res = 1
+    for _ in range(3):
+        count, key = heapq.heappop(max_heap)
+        print(f"Key: {key}, count: {count}")
+        res *= (+key)
+    
+    return res
+        
 
 
 if __name__ == "__main__":
