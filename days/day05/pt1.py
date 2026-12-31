@@ -20,31 +20,68 @@ def load_input() -> list[str]:
 # ----------------------------------------------------------------------
 
 def parse_button(token: str) -> tuple:
-    token = token[1: -1] # strip []
-    
+    token = token[1:-1]  # Strip brackets
+
     if token == "oct":
-        return("oct", )
+        return ("oct",)
 
     if token == "bksp":
-        return ("bksp", )
-    
+        return ("bksp",)
+
     if token.startswith("*"):
         return ("mul", int(token[1:]))
 
     if token.startswith("/"):
         return ("div", int(token[1:]))
-    
+
     if "->" in token:
         a, b = token.split("->")
-        return("replace", a, b)
+        return ("replace", a, b)
 
-    return ("append", int(token))
+    return ("append", token)
+
+
+def evaluate(button: tuple, value: int) -> int:
+    match button:
+        case ("oct",):
+            return int(f"{value:o}")
+
+        case ("bksp",):
+            return value // 10
+
+        case ("mul", a):
+            return value * a
+
+        case ("div", a):
+            return value // a
+
+        case ("replace", a, b):
+            return int(str(value).replace(a, b))
+
+        case ("append", a):
+            return int(str(value) + a)
+
+        case _:
+            raise ValueError(f"Unknown button: {button}")
 
 
 def solve(lines: list[str]) -> int | str | None:
     buttons = [parse_button(token) for token in lines[0].split(" ")]
-    for button in buttons:
-        print(button)
+    distinct_values = {0}
+    for b1 in buttons:
+        v1 = evaluate(b1, 0)
+        distinct_values.add(v1)
+        
+        for b2 in buttons:
+            v2 = evaluate(b2, v1)
+            distinct_values.add(v2)
+            
+            for b3 in buttons:
+                v3 = evaluate(b3, v2)
+                distinct_values.add(v3)
+    
+    return sum(distinct_values)
+                
 
 if __name__ == "__main__":
     data = load_input()
