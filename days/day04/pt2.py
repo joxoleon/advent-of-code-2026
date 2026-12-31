@@ -4,6 +4,7 @@
 import sys
 import time
 from pathlib import Path
+from collections import Counter
 
 
 def load_input() -> list[str]:
@@ -20,7 +21,25 @@ def load_input() -> list[str]:
 
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
+    
+    line = "".join(lines)
+    min_chars = max(1, len(set(line) - {"?"}))
+
+    for mc in range(min_chars, len(line) + 1):
+        slots = [""] * mc
+        conflict = False
+        for i, c in enumerate(line):
+            if c != "?":
+                ind = i % mc                     
+                if slots[ind] and slots[ind] != c:
+                    # This is a conflict
+                    conflict = True
+                    break
+                else:
+                    slots[ind] = c
+        
+        if not conflict:
+            return mc
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
 import sys
 import time
 from pathlib import Path
-
+from collections import Counter
 
 def load_input() -> list[str]:
     """Return the lines of input.txt, or of example.txt when run with --example."""
@@ -20,8 +20,37 @@ def load_input() -> list[str]:
 
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
-
+    
+    total = 0
+    for line in lines:
+        # Configure min chars
+        c = Counter(line)
+        min_chars = len(c.keys())
+        if c.__contains__("?"):
+            min_chars -= 1
+            if min_chars <= 0:
+                min_chars = 1
+   
+        for mc in range(min_chars, len(line) + 1):
+            slots = [""] * mc
+            conflict = False
+            for i, c in enumerate(line):
+                if c != "?":
+                    ind = i % mc                     
+                    if slots[ind] and slots[ind] != c:
+                        # This is a conflict
+                        conflict = True
+                        break
+                    else:
+                        slots[ind] = c
+            
+            if not conflict:
+                total += mc
+                print(mc)
+                break
+    
+    return total
+                        
 
 if __name__ == "__main__":
     data = load_input()

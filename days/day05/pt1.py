@@ -4,6 +4,7 @@
 import sys
 import time
 from pathlib import Path
+from enum import Enum
 
 
 def load_input() -> list[str]:
@@ -18,10 +19,32 @@ def load_input() -> list[str]:
 
 # ----------------------------------------------------------------------
 
+def parse_button(token: str) -> tuple:
+    token = token[1: -1] # strip []
+    
+    if token == "oct":
+        return("oct", )
+
+    if token == "bksp":
+        return ("bksp", )
+    
+    if token.startswith("*"):
+        return ("mul", int(token[1:]))
+
+    if token.startswith("/"):
+        return ("div", int(token[1:]))
+    
+    if "->" in token:
+        a, b = token.split("->")
+        return("replace", a, b)
+
+    return ("append", int(token))
+
 
 def solve(lines: list[str]) -> int | str | None:
-    return None
-
+    buttons = [parse_button(token) for token in lines[0].split(" ")]
+    for button in buttons:
+        print(button)
 
 if __name__ == "__main__":
     data = load_input()
